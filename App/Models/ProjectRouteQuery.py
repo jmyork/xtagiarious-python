@@ -1,0 +1,15 @@
+import enum
+from Utils.UuidMixin import UUIDMixin
+from Utils.EnablingMixin import EnablingMixin
+from Utils.TimeStampMixins import TimestampMixin
+from Utils.bootstrap import db
+from Utils.ImportUtils.BaseDBImports import Column,String, ForeignKey,UniqueConstraint
+
+class ProjectRouteQuery(db.Model, EnablingMixin, TimestampMixin, UUIDMixin):
+    __tablename__ = "project_route_query"
+    name=Column(String(250),nullable=False)
+    refered_table=Column(String(36),ForeignKey('project_table.id_',ondelete="CASCADE"),nullable=False,default={})
+
+    __table_args__ = (
+        UniqueConstraint('name', 'refered_table', name='uq_query_name_ref_table'),
+    )
